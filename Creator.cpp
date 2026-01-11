@@ -8,7 +8,7 @@
 #include <cmath>
 #include <nlohmann/json.hpp>
 #include "Interpreter.cpp"
-#include "ShiftRegister.cpp"
+#include "ShiftRegister.h"
 #include "SplitFlap.cpp"
 #include "Output.h"
 #include "Input.h"

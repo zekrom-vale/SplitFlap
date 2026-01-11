@@ -15,7 +15,7 @@
 #include <pico/time.h>
 #include "Flap.h"
 #include "SplitFlap.cpp"
-#include "StepperMotor.cpp"
+#include "StepperMotor.h"
 #include "Conductor.h"
 #include "StepperMotor.h"
 #include "MqttManager.cpp"
@@ -32,7 +32,7 @@ std::unique_ptr<SplitFlaps> splitFlaps;
 #define SSID "ssid"
 #define PASS "pass"
 //In c++ decleration overiding the JSON file
-#include "ShiftRegister.cpp"
+#include "ShiftRegister.h"
 #include "SplitFlap.cpp"
 //TODO define correct pins
 
