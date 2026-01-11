@@ -1,7 +1,7 @@
 #include <cstdlib>
 #include <cmath>
-#include "flap.cpp"
-#include "output.cpp"
+#include "Flap.h"
+#include "Output.h"
 #include "stdlib.h"
 #include <queue>
 

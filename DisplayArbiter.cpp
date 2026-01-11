@@ -1,7 +1,6 @@
-#ifndef ARBITER_H
 #include <cstdlib>
 #include <cmath>
-#include "flap.cpp"
+#include "Flap.h"
 #include "Output.h"
 #include "Input.h"
 #include "stdlib.h"
@@ -75,4 +74,3 @@ bool DisplayArbiter::replaceMessage(std::shared_ptr<DisplayMessage> incoming){
 void DisplayArbiter::tick(){
     postMessage();
 }
-#endif

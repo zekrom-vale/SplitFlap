@@ -13,7 +13,7 @@
 #include <lwip/ip4_addr.h>
 #include "pico/multicore.h"
 #include <pico/time.h>
-#include "flap.cpp"
+#include "Flap.h"
 #include "SplitFlap.cpp"
 #include "StepperMotor.cpp"
 #include "Conductor.h"

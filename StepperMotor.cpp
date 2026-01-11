@@ -5,7 +5,7 @@
 #include <pico/types.h>
 #include "stdlib.h"
 #include "pico/time.h"
-#include "output.cpp"
+#include "Output.h"
 #include <memory>
 
 // StepperMotor.h

@@ -12,8 +12,8 @@
 #include <memory>
 #include "pico/time.h"
 #include "pico/mutex.h"
-#include "flap.cpp"
-#include "output.cpp"
+#include "Flap.h"
+#include "Output.h"
 #include "stdlib.h"
 #include "Conductor.h"
 #include "DisplayArbiter.h"
