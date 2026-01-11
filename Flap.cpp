@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-#include "StepperMotor.cpp"
+#include "StepperMotor.h"
 #include "Output.h"
 #include "Input.h"
 #include  <cstdlib>

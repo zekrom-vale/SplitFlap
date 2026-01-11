@@ -17,7 +17,7 @@
 #include "SplitFlap.cpp"
 #include "StepperMotor.cpp"
 #include "Conductor.h"
-#include "StepperMotor.cpp"
+#include "StepperMotor.h"
 #include "MqttManager.cpp"
 #include "time.cpp"
 
