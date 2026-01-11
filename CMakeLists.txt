@@ -37,13 +37,29 @@ add_executable(main
 )
 pico_generate_pio_header(main ${CMAKE_CURRENT_LIST_DIR}/shift_register.pio)
 
+include(FetchContent)
+
+# --- Fetch nlohmann_json ---
 FetchContent_Declare(
     json
-    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG        v3.11.3  # Using a stable tag is recommended over 'master'
 )
-FetchContent_MakeAvailable(json)
 
-# Add pico_stdlib library which aggregates commonly used features
+# --- Fetch libcron ---
+# libcron includes the 'date' library dependency automatically in its CMake flow
+FetchContent_Declare(
+    libcron
+    GIT_REPOSITORY https://github.com/PerMalmberg/libcron.git
+    GIT_TAG        v1.3.3
+)
+
+# Make both available
+FetchContent_MakeAvailable(json libcron)
+
+# ... (Project and executable definitions, e.g., add_executable(main ...))
+
+# Add libraries and link dependencies
 target_link_libraries(main
     pico_stdlib
     pico_aon_timer
@@ -55,16 +71,8 @@ target_link_libraries(main
     pico_multicore      # Essential for dual-core RP2350
     pico_sync           # Provides the hardware-backed sync primitives
     nlohmann_json::nlohmann_json
+    libcron             # This now provides the include paths automatically
 )
-
-target_include_directories(main PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib)
-
-# --- Include libcron ---
-target_include_directories(main PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/lib/libcron/libcron/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/lib/libcron/libcron/externals/date/include
-)
-
 
 # Add these definitions to tell the C++ library that we have a threading provider
 target_compile_definitions(main PRIVATE
