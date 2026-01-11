@@ -21,7 +21,7 @@
 #include "Conductor.h"
 #include "StepperMotor.h"
 #include "MqttManager.h"
-#include "time.cpp"
+#include "ntp_utils.h"
 
 //#define OVERRIDE_JSON
 #define TEST_ENABLE
