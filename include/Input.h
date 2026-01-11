@@ -6,14 +6,13 @@
 #include <cstdint>
 #include <cstdlib>
 #include <sys/types.h>
-#include "ShiftRegister.cpp"
 #include <cstdio>
 #include <vector>
 #include <memory>
 #include "stdlib.h"
 #include <cstdlib>
 #include <sys/types.h>
-#include "ShiftRegister.cpp"
+#include "ShiftRegister.h"
 
 /*
  * Abstracts the output of data with any type of output direct or indirect
