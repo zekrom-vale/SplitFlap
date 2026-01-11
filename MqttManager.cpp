@@ -5,8 +5,9 @@
 #include "stdlib.h"
 #include "pico/cyw43_arch.h"
 #include "lwip/apps/mqtt.h"
-#include "SplitFlap.cpp"
+#include "DisplayMessage.h"
 #include "Interpreter.h"
+#include "SplitFlaps.h"
 #include "lwip/apps/sntp.h"
 #include "MqttManager.h"
 

@@ -1,6 +1,6 @@
 #include <cstdint>
 #include <string>
-#include "SplitFlap.cpp"
+#include "DisplayMessage.h"
 #include <nlohmann/json.hpp>
 #include <chrono>
 #include "Interpreter.h"

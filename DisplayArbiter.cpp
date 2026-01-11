@@ -5,11 +5,13 @@
 #include "Input.h"
 #include "stdlib.h"
 #include "DisplayArbiter.h"
-#include "SplitFlap.cpp"
+#include "SplitFlaps.h"
+#include "SplitFlapSection.h"
+#include "DisplayMessage.h"
 #include <chrono>
 #include <ctime>
 
-DisplayArbiter::DisplayArbiter(SplitFlapSection* sec):section(sec){}
+DisplayArbiter::DisplayArbiter(SplitFlapSection* sec):section(sec){};
 
 /*
  * Displays the given message or a message with more priority
@@ -53,7 +55,7 @@ std::shared_ptr<DisplayMessage> DisplayArbiter::pop(){
             return q;
         }
     }
-}
+};
 
 /*
  * Replaces the current message with the given one if it has greater priority, the other is stale, or null
@@ -69,8 +71,8 @@ bool DisplayArbiter::replaceMessage(std::shared_ptr<DisplayMessage> incoming){
 
     }
     return test;
-}
+};
 
 void DisplayArbiter::tick(){
     postMessage();
-}
+};

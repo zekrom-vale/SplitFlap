@@ -7,7 +7,9 @@
 #include <nlohmann/json.hpp>
 #include "Interpreter.h"
 #include "ShiftRegister.h"
-#include "SplitFlap.cpp"
+#include "SplitFlaps.h"
+#include "SplitFlapSection.h"
+#include "DisplayMessage.h"
 #include "Output.h"
 #include "Input.h"
 #include "MqttManager.h"

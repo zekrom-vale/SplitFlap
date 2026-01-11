@@ -2,7 +2,7 @@
 #define INTERPRETER_H
 #include <cstdint>
 #include <string>
-#include "SplitFlap.cpp"
+#include "DisplayMessage.h"
 #include <nlohmann/json.hpp>
 #include <chrono>
 using json = nlohmann::json;

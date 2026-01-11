@@ -14,7 +14,9 @@
 #include "pico/multicore.h"
 #include <pico/time.h>
 #include "Flap.h"
-#include "SplitFlap.cpp"
+#include "SplitFlaps.h"
+#include "SplitFlapSection.h"
+#include "DisplayMessage.h"
 #include "StepperMotor.h"
 #include "Conductor.h"
 #include "StepperMotor.h"
@@ -33,7 +35,6 @@ std::unique_ptr<SplitFlaps> splitFlaps;
 #define PASS "pass"
 //In c++ decleration overiding the JSON file
 #include "ShiftRegister.h"
-#include "SplitFlap.cpp"
 //TODO define correct pins
 
 //Motors
