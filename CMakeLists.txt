@@ -1,16 +1,35 @@
 cmake_minimum_required(VERSION 3.13...3.27)
 
+# 1. --- Fetch the Pico SDK ---
+include(FetchContent)
+
+FetchContent_Declare(
+    pico_sdk
+    GIT_REPOSITORY https://github.com/raspberrypi/pico-sdk.git
+    GIT_TAG        2.2.0
+    GIT_SUBMODULES_RECURSE ON # Critical: SDK needs tinyusb, cyw43, etc.
+)
+
+FetchContent_GetProperties(pico_sdk)
+if(NOT pico_sdk_POPULATED)
+    FetchContent_MakeAvailable(pico_sdk)
+    
+    # We set this so the SDK knows where its own components are
+    set(PICO_SDK_PATH ${pico_sdk_SOURCE_DIR} CACHE PATH "Pico SDK path" FORCE)
+    
+    # THIS replaces your old hardcoded include. 
+    # It points to the version we just downloaded.
+    include(${pico_sdk_SOURCE_DIR}/pico_sdk_init.cmake)
+endif()
+
 set(PICO_BOARD pico2_w)           # Set for RP2350 (Pico 2W)
 set(PICO_PLATFORM rp2350-arm-s) # Explicitly target RP2350 ARM cores
 
-# initialize pico-sdk from submodule
-# note: this must happen before project()
-include(pico-sdk/pico_sdk_init.cmake)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project(SplitFlap C CXX ASM)
-include(FetchContent)
+# This finds the source directory where FetchContent downloaded the SDK
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_CXX_STANDARD 23)
 
@@ -36,8 +55,6 @@ add_executable(main
     SplitFlapSection.cpp
 )
 pico_generate_pio_header(main ${CMAKE_CURRENT_LIST_DIR}/shift_register.pio)
-
-include(FetchContent)
 
 # --- Fetch nlohmann_json ---
 FetchContent_Declare(
