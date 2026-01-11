@@ -14,6 +14,7 @@ out/
 cmake-*/
 _deps/
 
+
 # CMake generated files
 CMakeCache.txt
 CMakeFiles/
@@ -27,3 +28,4 @@ install_manifest.txt
 .DS_Store
 __pycache__/
 *.uf2 # Optional: if you want to ignore the final build output file
+pico-sdk
