@@ -1,0 +1,34 @@
+{
+    "name": "SplitFlap",
+      "directories": [
+	    {
+	      "directory": "./"
+	    }
+    ],
+    "files": [
+        {
+            "directory": ".",
+            "recursive": 1
+        }
+    ],
+    "servers": {
+        "c": {
+            "command": [
+                "clangd",
+                "-log=error",
+                "--background-index",
+                "--limit-results=501",
+                "--completion-style=bundled",
+                "--query-driver=/usr/bin/arm-none-eabi*",
+                "--compile-commands-dir=/home/zekrom/Documents/Arduino/SplitFlap"
+            ],
+            "root": "/home/zekrom/Documents/Arduino/SplitFlap",
+            "highlightingModeRegex": "^(C|ANSI C89|Objective-C)$"
+        },
+        "cpp": {
+            "use": "c",
+            "highlightingModeRegex": "^(C\\+\\+|ISO C\\+\\+|Objective-C\\+\\+)$"
+        }
+    }
+}
+

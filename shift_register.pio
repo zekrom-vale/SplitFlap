@@ -1,0 +1,20 @@
+.program shift_register
+.side_set 1 opt
+
+public entry_point:
+    pull block              ; CPU sends 32-bit data word
+    mov x, y                ; X is our "working" counter, Y is our "constant"
+
+bitloop:
+    out pins, 1       side 0 [1]
+    nop               side 1 [1]
+    ; If we still have bits to send in this word, loop
+    ; But wait! This only works for 32 bits.
+    ; For 48 bits, we need to pull again mid-way.
+    jmp x-- check_empty
+    jmp entry_point         ; Entire 48-bit sequence done
+
+check_empty:
+    jmp !osre bitloop       ; If OSR still has bits, keep shifting
+    pull block              ; OSR empty but X > 0, so pull the next 16 bits
+    jmp bitloop

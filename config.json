@@ -1,0 +1,76 @@
+{
+    "I2C":{
+        "BACKWARDS COMPATABILITY ONLY": true,
+        "SCL": 1,
+        "SDA": 2
+    },
+    "WIFI":{
+        "SSID": "SSID IN PLAIN TEXT",
+        "Pass": "PASSWORD IN PLAIN TEXT, USE IOT NETWORK",
+        "Region": "INT: TODO"
+    },
+    "MQTT":{
+        "IP": [10, 0, 0, 195],
+        "ID": "SplitFlap",
+        "Topic": ["home/splitflap/text"]
+    },
+    "Output":{
+        "Shift0":{
+            "Type":"Shift",
+            "OE": 4,
+            "Data": 3,
+            "Clock": 2,
+            "Latch": 1
+        },
+        "Pin0":{
+            "Type":"Pin",
+            "Output":[1,2,3,4]
+        }
+    },
+    "Input":{
+        "Mux0":{
+            "Type":"Mux",
+            "Bits": 4,
+            "Select":[5,6,7,8],
+            "Input": 9
+        },
+        "Pin0":{
+            "Type":"Pin",
+            "Input": 2
+        }
+    },
+    "Motor":{
+        "28BYJ48_42":{
+            "TimeoutS": 2,
+            "DelayUs":2000,
+            "Coils":4,
+            "Steps":2038,
+            "StepSequence": [1,2,4,8]
+        }
+    },
+    "SplitFlap":[
+        [
+            {
+                "Count": 12,
+                "Flaps": 45,
+                "Dir": 1,
+                "Output": "Shift0",
+                "OutputIndexStart":0,
+                "Input": "Mux0",
+                "InputIndexStart":0,
+                "IndexStart":0,
+                "Calibration":[0],
+                "Letters": [" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-?!"],
+                "Motor": "28BYJ48_42"
+            },
+            {
+                "BACKWARDS COMPATABILITY ONLY": true,
+                "Legacy": true,
+                "Count": 12,
+                "Flaps": 45,
+                "IndexStart":0,
+                "Letters": [" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-?!"]
+            }
+        ]
+    ]
+}
