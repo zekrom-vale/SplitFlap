@@ -21,17 +21,19 @@ pico_sdk_init()
 add_executable(main
     Conductor.cpp
     DisplayArbiter.cpp
+    Flap.cpp
     Interpreter.cpp
     MqttManager.cpp
-    SplitFlap.cpp
-    time.cpp
-    Creator.cpp
-    flap.cpp
-    main.cpp
     Output.cpp
-    Input.cpp
-    ShiftRegister.cpp
+    SplitFlaps.cpp
     StepperMotor.cpp
+    Creator.cpp
+    DisplayMessage.cpp
+    Input.cpp
+    main.cpp
+    ntp_utils.cpp
+    ShiftRegister.cpp
+    SplitFlapSection.cpp
 )
 pico_generate_pio_header(main ${CMAKE_CURRENT_LIST_DIR}/shift_register.pio)
 
