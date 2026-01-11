@@ -28,7 +28,8 @@ add_executable(main
     Creator.cpp
     flap.cpp
     main.cpp
-    output.cpp
+    Output.cpp
+    Input.cpp
     ShiftRegister.cpp
     StepperMotor.cpp
 )

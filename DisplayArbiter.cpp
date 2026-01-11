@@ -2,7 +2,8 @@
 #include <cstdlib>
 #include <cmath>
 #include "flap.cpp"
-#include "output.cpp"
+#include "Output.h"
+#include "Input.h"
 #include "stdlib.h"
 #include "DisplayArbiter.h"
 #include "SplitFlap.cpp"

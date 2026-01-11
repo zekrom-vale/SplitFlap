@@ -10,7 +10,8 @@
 #include "Interpreter.cpp"
 #include "ShiftRegister.cpp"
 #include "SplitFlap.cpp"
-#include "output.cpp"
+#include "Output.h"
+#include "Input.h"
 #include "MqttManager.cpp"
 using json = nlohmann::json;
 

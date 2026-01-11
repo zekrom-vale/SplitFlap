@@ -6,7 +6,8 @@
 #include <string>
 #include <vector>
 #include "StepperMotor.cpp"
-#include "output.cpp"
+#include "Output.h"
+#include "Input.h"
 #include  <cstdlib>
 #include <chrono>
 #include <memory>
