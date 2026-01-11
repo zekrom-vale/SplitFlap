@@ -25,7 +25,7 @@
 #define TEST_ENABLE
 
 #ifndef OVERRIDE_JSON
-#include "Creator.cpp"
+#include "Creator.h"
 #define FILE "/config.json"
 std::unique_ptr<SplitFlaps> splitFlaps;
 #else
