@@ -1,14 +1,13 @@
-#include <cstdlib>
-#include <cmath>
-#include "Flap.h"
-#include "Output.h"
-#include "stdlib.h"
-#include <queue>
-
 #ifndef ARBITER_H
 #define ARBITER_H
-class SplitFlapSection;
-struct DisplayMessage;
+#include <cstdlib>
+#include <cmath>
+#include "stdlib.h"
+#include <queue>
+#include "Flap.h"
+#include "Output.h"
+#include "DisplayMessage.h"
+#include "SplitFlapSection.h"
 
 
 /*

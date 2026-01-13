@@ -1,4 +1,4 @@
-#include "include/Conductor.h"
+#include "Conductor.h"
 #define LAMBDA std::function<void(const libcron::TaskInformation&)>
 
 
@@ -58,9 +58,4 @@ void Conductor::schedule(uint64_t delayS, std::function<void()> function){
     delay.push(std::make_shared<DelayDisplayMessage>(
         now+duration_to_add, function)
     );
-}
-
-void Conductor::schedule(std::chrono::system_clock::time_point when, LAMBDA function){
-    std::string cron_ = Conductor::getCronString(when);
-    schedule(cron_, function);
 }
