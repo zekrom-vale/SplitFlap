@@ -1,16 +1,4 @@
-#ifndef CONDUCTOR_H
-#include <chrono>
-#include <cstdint>
-#include <cmath>
-#include <chrono>
-#include <memory>
-#include <time.h>
-#include "mutex_fix.h" // IWYU pragma: keep
-#include <libcron/Cron.h>
-#include <libcron/CronData.h>
-#include "pico/aon_timer.h"
-
-#include "Conductor.h"
+#include "include/Conductor.h"
 #define LAMBDA std::function<void(const libcron::TaskInformation&)>
 
 
@@ -76,4 +64,3 @@ void Conductor::schedule(std::chrono::system_clock::time_point when, LAMBDA func
     std::string cron_ = Conductor::getCronString(when);
     schedule(cron_, function);
 }
-#endif

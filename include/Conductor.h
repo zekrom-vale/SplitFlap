@@ -43,8 +43,6 @@ public:
 
     void schedule(std::string cronstring, LAMBDA function);
 
-    static std::string getCronString(std::chrono::system_clock::time_point when);
-
     void schedule(uint64_t delayS, std::function<void()> function);
 
     void schedule(std::chrono::system_clock::time_point when, LAMBDA function);

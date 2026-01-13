@@ -1,13 +1,4 @@
-#include <climits>
-#include <cstdint>
-#include <vector>
-#include <cstdint>
-#include <pico/types.h>
-#include "stdlib.h"
-#include "pico/time.h"
-#include "Output.h"
-#include <memory>
-#include "StepperMotor.h"
+#include "include/StepperMotor.h"
 
 StepperMotorType::StepperMotorType(uint8_t TimeoutS_, uint64_t delayUs_, uint16_t coils_, uint16_t steps_, std::vector<uint8_t> step_sequence_)
         :TimeoutS(TimeoutS_), delayUs(delayUs_), coils(coils_), steps(steps_), step_sequence(step_sequence_){};

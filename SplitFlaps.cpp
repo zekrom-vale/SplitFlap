@@ -1,25 +1,4 @@
-#include <cstdint>
-#include <ctime>
-#include <string>
-#include <format>
-#include <chrono>
-#include <cstdlib>
-#include <vector>
-#include <cmath>
-#include <algorithm>
-#include <chrono>
-#include <ctime>
-#include <memory>
-#include "pico/time.h"
-#include "pico/mutex.h"
-#include "Flap.h"
-#include "Output.h"
-#include "stdlib.h"
-#include "Conductor.h"
-#include "DisplayArbiter.h"
-#include "SplitFlapSection.h"
-#include "DisplayMessage.h"
-#include "SplitFlaps.h"
+#include "include/SplitFlaps.h"
 
 /*
  * A collection of SplitFlaps that flip in paralell

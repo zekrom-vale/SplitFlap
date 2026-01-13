@@ -1,20 +1,4 @@
-#include <fstream>
-#include <cstdint>
-#include <memory>
-#include <string>
-#include <map>
-#include <cmath>
-#include <nlohmann/json.hpp>
-#include "Interpreter.h"
-#include "ShiftRegister.h"
-#include "SplitFlaps.h"
-#include "SplitFlapSection.h"
-#include "DisplayMessage.h"
-#include "Output.h"
-#include "Input.h"
-#include "MqttManager.h"
-using json = nlohmann::json;
-#include "Creator.h"
+#include "include/Creator.h"
 
 /**
  * Connects to Wifi and mqtt

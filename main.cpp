@@ -13,15 +13,15 @@
 #include <lwip/ip4_addr.h>
 #include "pico/multicore.h"
 #include <pico/time.h>
-#include "Flap.h"
-#include "SplitFlaps.h"
-#include "SplitFlapSection.h"
-#include "DisplayMessage.h"
-#include "StepperMotor.h"
-#include "Conductor.h"
-#include "StepperMotor.h"
-#include "MqttManager.h"
-#include "ntp_utils.h"
+#include "include/Flap.h"
+#include "include/SplitFlaps.h"
+#include "include/SplitFlapSection.h"
+#include "include/DisplayMessage.h"
+#include "include/StepperMotor.h"
+#include "include/Conductor.h"
+#include "include/StepperMotor.h"
+#include "include/MqttManager.h"
+#include "include/ntp_utils.h"
 
 //#define OVERRIDE_JSON
 #define TEST_ENABLE
@@ -61,8 +61,6 @@ std::unique_ptr<SplitFlaps> splitFlaps = std::make_unique<SplitFlaps>(std::make_
 uint32_t tick = 0;
 
 //Pull up decleration
-extern void receiveLetter(int numBytes);
-extern void requestEvent();
 extern void loopServer();
 extern void loopFlap();
 int main(){

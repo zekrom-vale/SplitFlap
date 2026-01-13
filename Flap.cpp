@@ -1,19 +1,4 @@
-// Flap.cpp
-
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <vector>
-#include "StepperMotor.h"
-#include "Output.h"
-#include "Input.h"
-#include  <cstdlib>
-#include <chrono>
-#include <memory>
-
-#include "stdlib.h"
-#include "pico/time.h"
-#include "Flap.h"
+#include "include/Flap.h"
 
 timeWrapper::timeWrapper(Flap* flap_, std::chrono::system_clock::time_point time_):
   flap(flap_), time(time_){};

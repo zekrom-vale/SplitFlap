@@ -1,15 +1,4 @@
-#include <cstdint>
-#include <string>
-#include <algorithm> // Required for std::find
-#include <iterator>  // Required for std::distance
-#include "stdlib.h"
-#include "pico/cyw43_arch.h"
-#include "lwip/apps/mqtt.h"
-#include "DisplayMessage.h"
-#include "Interpreter.h"
-#include "SplitFlaps.h"
-#include "lwip/apps/sntp.h"
-#include "MqttManager.h"
+#include "include/MqttManager.h"
 
 //Helper
 void start_sntp() {

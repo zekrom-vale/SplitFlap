@@ -1,15 +1,4 @@
-#include <cstdlib>
-#include <cmath>
-#include "Flap.h"
-#include "Output.h"
-#include "Input.h"
-#include "stdlib.h"
-#include "DisplayArbiter.h"
-#include "SplitFlaps.h"
-#include "SplitFlapSection.h"
-#include "DisplayMessage.h"
-#include <chrono>
-#include <ctime>
+#include "include/DisplayArbiter.h"
 
 DisplayArbiter::DisplayArbiter(SplitFlapSection* sec):section(sec){};
 

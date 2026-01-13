@@ -371,3 +371,17 @@ MQTT::mqtt_incoming_data_cb(){
     return;
 }
 ```
+
+## Bulding
+
+### System Dependencies (Ubuntu)
+Ensure the following are installed on your host machine:
+* `cmake`
+* `ninja-build`
+* `gcc-arm-none-eabi`
+* `libnewlib-arm-none-eabi`
+* `build-essential`
+
+### Build Instructions
+1. **Configure:** ```bash
+   cmake -B build -G Ninja -DPICO_BOARD=pico2

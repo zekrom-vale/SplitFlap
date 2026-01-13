@@ -1,10 +1,4 @@
-#include <cstdint>
-#include <string>
-#include "DisplayMessage.h"
-#include <nlohmann/json.hpp>
-#include <chrono>
-#include "Interpreter.h"
-using json = nlohmann::json;
+#include "include/Interpreter.h"
 
 json Interpreter::decode(const std::string& JSON){
     return json::parse(JSON);

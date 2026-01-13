@@ -1,7 +1,13 @@
 cmake_minimum_required(VERSION 3.13...3.27)
 
-# 1. --- Fetch the Pico SDK ---
+# --- Hardcode RP2350 / Pico 2W Settings ---
+# We use CACHE ... FORCE to ensure these override any existing or default settings
+set(PICO_BOARD pico2_w CACHE STRING "Board type" FORCE)
+set(PICO_PLATFORM rp2350-arm-s CACHE STRING "Platform type" FORCE)
+
+# --- Fetch the Pico SDK ---
 include(FetchContent)
+set(PICO_SDK_FETCH_FROM_GIT ON)
 
 FetchContent_Declare(
     pico_sdk
@@ -14,16 +20,14 @@ FetchContent_GetProperties(pico_sdk)
 if(NOT pico_sdk_POPULATED)
     FetchContent_MakeAvailable(pico_sdk)
     
-    # We set this so the SDK knows where its own components are
+    # FORCE the path to the fetched source so the SDK doesn't look in the project root
     set(PICO_SDK_PATH ${pico_sdk_SOURCE_DIR} CACHE PATH "Pico SDK path" FORCE)
     
-    # THIS replaces your old hardcoded include. 
-    # It points to the version we just downloaded.
+    # Define the platform files location explicitly to prevent the error you saw
+    set(PICO_CMAKE_PRELOAD_PLATFORM_FILE ${pico_sdk_SOURCE_DIR}/cmake/preload/platforms/rp2350-arm-s.cmake CACHE FILEPATH "" FORCE)
+    
     include(${pico_sdk_SOURCE_DIR}/pico_sdk_init.cmake)
 endif()
-
-set(PICO_BOARD pico2_w)           # Set for RP2350 (Pico 2W)
-set(PICO_PLATFORM rp2350-arm-s) # Explicitly target RP2350 ARM cores
 
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -68,7 +72,11 @@ FetchContent_Declare(
 FetchContent_Declare(
     libcron
     GIT_REPOSITORY https://github.com/PerMalmberg/libcron.git
-    GIT_TAG        v1.3.3
+    GIT_TAG        v1.3.0
+    # Patch: replace 'tm.tm_gmtoff' with '0' or a manual calculation.
+    # Since Pico usually gets time via NTP/SNTP and handles offsets via TZ environment,
+    # and tm_gmtoff isn't in Newlib, we force it to 0 or calculate it.
+    PATCH_COMMAND sed -i "s/tm.tm_gmtoff/0/g" libcron/src/CronClock.cpp
 )
 
 # Make both available
@@ -90,6 +98,18 @@ target_link_libraries(main
     nlohmann_json::nlohmann_json
     libcron             # This now provides the include paths automatically
 )
+
+# 7. --- Troubleshooting Header Paths ---
+# If #include <libcron/Cron.h> still fails, libcron's CMake might not be 
+# exporting the include directory properly to the parent. We can force it:
+target_include_directories(main PRIVATE 
+    ${libcron_SOURCE_DIR}/libcron/include
+    ${libcron_SOURCE_DIR}/libcron/externals/date/include
+)
+
+# Crucial for 'uint32_t' in some environments: link pico_stdlib to libcron target directly
+# This injects the Pico SDK's system headers into libcron's build process.
+target_link_libraries(libcron INTERFACE pico_stdlib)
 
 # Add these definitions to tell the C++ library that we have a threading provider
 target_compile_definitions(main PRIVATE
@@ -116,4 +136,8 @@ pico_add_extra_outputs(main)
 
 target_include_directories(main PRIVATE
     ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+target_include_directories(main PRIVATE
+    ${WORKING_DIRECTORY}/include
 )

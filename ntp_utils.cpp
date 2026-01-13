@@ -1,6 +1,7 @@
-#include "ntp_utils.h"
 #include <ctime>
 #include "pico/aon_timer.h"
+#include "include/ntp_utils.h"
+#include <cstdint>
 
 // NTP epoch offset (seconds between 1900 and 1970)
 #define NTP_MSG_BASE 2208988800UL

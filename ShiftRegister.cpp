@@ -1,16 +1,4 @@
-#include <math.h>
-#include <vector>
-#include <cstdint>
-#include <cstdlib>
-#include <type_traits>
-#include <sys/types.h>
-#include "stdlib.h"
-#include "hardware/pio.h"
-#include "shift_register.pio.h"
-#include <hardware/clocks.h>
-#include <hardware/gpio.h>
-#include <hardware/structs/clocks.h>
-#include "ShiftRegister.h"
+#include "include/ShiftRegister.h"
 
 //Helper
 void init_pio_hardware(PIO pio, uint sm, uint offset, int PIN_DATA, int PIN_CLK, int size){

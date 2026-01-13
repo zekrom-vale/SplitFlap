@@ -1,16 +1,4 @@
-#include "stdlib.h"
-#include "hardware/gpio.h"
-#include <cstdint>
-#include <cstdlib>
-#include <sys/types.h>
-#include <cstdio>
-#include <vector>
-#include <memory>
-#include "stdlib.h"
-#include <cstdlib>
-#include <sys/types.h>
-#include "ShiftRegister.h"
-#include "Output.h"
+#include "include/Output.h"
 
 Output::Output(){};
 void Output::send(uint8_t data)const{};
